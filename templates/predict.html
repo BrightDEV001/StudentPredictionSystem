@@ -1,0 +1,242 @@
+{% extends "base.html" %} {% block page_title %}New Prediction{% endblock %} {%
+block page_subtitle %}Enter student admission credentials{% endblock %} {% block
+content %}
+<div class="row g-4">
+  <!-- Form -->
+  <div class="col-md-7">
+    <div class="card p-4">
+      <h6 class="fw-bold mb-4">
+        <i class="fas fa-user-graduate me-2 text-primary"></i>Student
+        Credentials
+      </h6>
+      <form method="POST">
+        <!-- Personal Info -->
+        <p
+          class="text-muted fw-semibold mb-2"
+          style="font-size: 12px; text-transform: uppercase"
+        >
+          Personal Information
+        </p>
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <label class="form-label">First Name</label>
+            <input
+              type="text"
+              name="first_name"
+              class="form-control"
+              required
+            />
+          </div>
+          <div class="col-6">
+            <label class="form-label">Last Name</label>
+            <input type="text" name="last_name" class="form-control" required />
+          </div>
+          <div class="col-4">
+            <label class="form-label">Gender</label>
+            <select name="gender" class="form-select" required>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+          <div class="col-4">
+            <label class="form-label">Age at Admission</label>
+            <input
+              type="number"
+              name="age_at_admission"
+              class="form-control"
+              min="15"
+              max="40"
+              required
+            />
+          </div>
+          <div class="col-4">
+            <label class="form-label">Admission Year</label>
+            <select name="admission_year" class="form-select" required>
+              <option>2022</option>
+              <option>2023</option>
+              <option>2024</option>
+              <option selected>2025</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="form-label">State of Origin</label>
+            <select name="state_of_origin" class="form-select" required>
+              {% for s in states %}
+              <option>{{ s }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="form-label">School Type</label>
+            <select name="school_type" class="form-select" required>
+              {% for s in school_types %}
+              <option>{{ s }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Department</label>
+            <select name="department" class="form-select" required>
+              {% for d in departments %}
+              <option>{{ d }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <!-- O'Level -->
+        <p
+          class="text-muted fw-semibold mb-2"
+          style="font-size: 12px; text-transform: uppercase"
+        >
+          O'Level Results
+        </p>
+        <div class="row g-3 mb-3">
+          <div class="col-4">
+            <label class="form-label">O'Level Sitting</label>
+            <select name="olevel_sitting" class="form-select" required>
+              <option value="1">1st Sitting</option>
+              <option value="2">2nd Sitting</option>
+            </select>
+          </div>
+          <div class="col-4">
+            <label class="form-label">Math Grade</label>
+            <select name="olevel_math_grade" class="form-select" required>
+              <option>A</option>
+              <option>B</option>
+              <option>C</option>
+              <option>D</option>
+              <option>E</option>
+              <option>F</option>
+            </select>
+          </div>
+          <div class="col-4">
+            <label class="form-label">English Grade</label>
+            <select name="olevel_english_grade" class="form-select" required>
+              <option>A</option>
+              <option>B</option>
+              <option>C</option>
+              <option>D</option>
+              <option>E</option>
+              <option>F</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Total Credits (0-9)</label>
+            <input
+              type="number"
+              name="olevel_credits"
+              class="form-control"
+              min="0"
+              max="9"
+              required
+            />
+          </div>
+          <div class="col-6">
+            <label class="form-label">Academic Awards</label>
+            <select name="academic_awards" class="form-select">
+              <option value="">None</option>
+              <option value="1">Has Award</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- UTME -->
+        <p
+          class="text-muted fw-semibold mb-2"
+          style="font-size: 12px; text-transform: uppercase"
+        >
+          UTME Details
+        </p>
+        <div class="row g-3 mb-4">
+          <div class="col-6">
+            <label class="form-label">UTME Score (100–400)</label>
+            <input
+              type="number"
+              name="utme_score"
+              class="form-control"
+              min="100"
+              max="400"
+              required
+            />
+          </div>
+          <div class="col-6">
+            <label class="form-label">Subject Alignment</label>
+            <select name="utme_subject_alignment" class="form-select" required>
+              <option value="1">Aligned with Course</option>
+              <option value="0">Not Aligned</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 py-2">
+          <i class="fas fa-brain me-2"></i>Predict Academic Performance
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div class="col-md-5">
+    {% if result %}
+    <div class="card p-4 text-center border-{{ result.color }}">
+      <i class="fas fa-graduation-cap fa-3x text-{{ result.color }} mb-3"></i>
+      <h5 class="fw-bold">{{ result.name }}</h5>
+      <p class="text-muted mb-3">{{ result.department }}</p>
+      <div class="display-4 fw-bold text-{{ result.color }} mb-2">
+        {{ result.cgpa }}
+      </div>
+      <p class="text-muted mb-3">Predicted CGPA (out of 5.00)</p>
+      <span class="badge bg-{{ result.color }} fs-6 px-4 py-2">
+        {{ result.category }}
+      </span>
+
+      <hr class="my-3" />
+      <div class="progress mb-2" style="height: 12px">
+        <div
+          class="progress-bar bg-{{ result.color }}"
+          style="width:{{ (result.cgpa / 5.0 * 100)|round }}%"
+        ></div>
+      </div>
+      <small class="text-muted"
+        >{{ (result.cgpa / 5.0 * 100)|round }}% of maximum CGPA</small
+      >
+
+      <div class="mt-3 p-3 rounded" style="background: #f8f9fa">
+        {% if result.cgpa >= 4.5 %}
+        <small class="text-success"
+          ><i class="fas fa-check-circle me-1"></i>Highly recommended for
+          admission</small
+        >
+        {% elif result.cgpa >= 3.5 %}
+        <small class="text-primary"
+          ><i class="fas fa-check-circle me-1"></i>Recommended for
+          admission</small
+        >
+        {% elif result.cgpa >= 2.4 %}
+        <small class="text-warning"
+          ><i class="fas fa-exclamation-circle me-1"></i>Consider with academic
+          support</small
+        >
+        {% else %}
+        <small class="text-danger"
+          ><i class="fas fa-times-circle me-1"></i>High risk — additional
+          screening advised</small
+        >
+        {% endif %}
+      </div>
+    </div>
+    {% else %}
+    <div
+      class="card p-4 text-center h-100 d-flex align-items-center justify-content-center"
+    >
+      <i class="fas fa-brain fa-4x text-muted opacity-25 mb-3"></i>
+      <h6 class="text-muted">
+        Fill in the student credentials and click Predict to see the result
+        here.
+      </h6>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

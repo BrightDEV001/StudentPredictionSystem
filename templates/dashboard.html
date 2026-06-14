@@ -1,0 +1,146 @@
+{% extends "base.html" %} {% block page_title %}Dashboard{% endblock %} {% block
+page_subtitle %}Welcome back, {{ name }}{% endblock %} {% block content %}
+<!-- Stats Row -->
+<div class="row g-4 mb-4">
+  <div class="col-md-3">
+    <div class="card stat-card blue p-4">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <p class="text-muted mb-1" style="font-size: 13px">
+            Total Predictions
+          </p>
+          <h3 class="fw-bold mb-0">{{ total }}</h3>
+        </div>
+        <i class="fas fa-users fa-2x text-primary opacity-50"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card green p-4">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <p class="text-muted mb-1" style="font-size: 13px">First Class</p>
+          <h3 class="fw-bold mb-0">{{ fc }}</h3>
+        </div>
+        <i class="fas fa-star fa-2x text-success opacity-50"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card red p-4">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <p class="text-muted mb-1" style="font-size: 13px">
+            At Risk Students
+          </p>
+          <h3 class="fw-bold mb-0">{{ at_risk }}</h3>
+        </div>
+        <i class="fas fa-exclamation-triangle fa-2x text-danger opacity-50"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card gold p-4">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <p class="text-muted mb-1" style="font-size: 13px">Average CGPA</p>
+          <h3 class="fw-bold mb-0">{{ avg }}</h3>
+        </div>
+        <i class="fas fa-chart-line fa-2x text-warning opacity-50"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Model Performance + Recent Predictions -->
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card p-4 h-100">
+      <h6 class="fw-bold mb-3">
+        <i class="fas fa-brain me-2 text-primary"></i>Model Performance
+      </h6>
+      <div class="mb-3">
+        <div class="d-flex justify-content-between mb-1">
+          <small>R² Score</small>
+          <small class="fw-bold">{{ (metrics.R2 * 100)|round(1) }}%</small>
+        </div>
+        <div class="progress" style="height: 8px">
+          <div
+            class="progress-bar bg-success"
+            style="width:{{ (metrics.R2 * 100)|round(1) }}%"
+          ></div>
+        </div>
+      </div>
+      <table class="table table-sm table-borderless">
+        <tr>
+          <td class="text-muted">MSE</td>
+          <td class="fw-bold">{{ metrics.MSE }}</td>
+        </tr>
+        <tr>
+          <td class="text-muted">RMSE</td>
+          <td class="fw-bold">{{ metrics.RMSE }}</td>
+        </tr>
+        <tr>
+          <td class="text-muted">MAE</td>
+          <td class="fw-bold">{{ metrics.MAE }}</td>
+        </tr>
+      </table>
+      <a href="/predict" class="btn btn-primary btn-sm w-100 mt-2">
+        <i class="fas fa-plus me-1"></i>New Prediction
+      </a>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card p-4 h-100">
+      <h6 class="fw-bold mb-3">
+        <i class="fas fa-clock me-2 text-primary"></i>Recent Predictions
+      </h6>
+      {% if recent %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Student</th>
+              <th>Department</th>
+              <th>Predicted CGPA</th>
+              <th>Classification</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in recent %}
+            <tr>
+              <td class="fw-semibold">{{ r.first_name }} {{ r.last_name }}</td>
+              <td><small>{{ r.department }}</small></td>
+              <td>
+                <span class="fw-bold text-primary">{{ r.predicted_cgpa }}</span>
+              </td>
+              <td>
+                <span
+                  class="badge {% if r.classification == 'First Class' %}bg-success {% elif r.classification == 'Second Class Upper' %}bg-primary {% elif r.classification == 'Second Class Lower' %}bg-warning text-dark {% elif r.classification == 'Third Class' %}bg-danger {% else %}bg-secondary{% endif %}"
+                >
+                  {{ r.classification }}
+                </span>
+              </td>
+              <td>
+                <small class="text-muted"
+                  >{{ r.created_at.strftime('%d %b %Y') }}</small
+                >
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="text-center text-muted py-4">
+        <i class="fas fa-inbox fa-3x mb-2 opacity-25"></i>
+        <p>
+          No predictions yet. <a href="/predict">Make your first prediction</a>
+        </p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

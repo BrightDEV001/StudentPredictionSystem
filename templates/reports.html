@@ -1,0 +1,72 @@
+{% extends "base.html" %} {% block page_title %}Reports{% endblock %} {% block
+page_subtitle %}All prediction records{% endblock %} {% block content %}
+<div class="card p-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h6 class="fw-bold mb-0">
+      <i class="fas fa-list me-2 text-primary"></i>Prediction History
+    </h6>
+    <span class="badge bg-primary">{{ predictions|length }} records</span>
+  </div>
+
+  {% if predictions %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Student Name</th>
+          <th>Department</th>
+          <th>UTME Score</th>
+          <th>State</th>
+          <th>Predicted CGPA</th>
+          <th>Classification</th>
+          <th>Predicted By</th>
+          <th>Date</th>
+          <th>Export</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in predictions %}
+        <tr>
+          <td><small class="text-muted">{{ loop.index }}</small></td>
+          <td class="fw-semibold">{{ p.first_name }} {{ p.last_name }}</td>
+          <td><small>{{ p.department }}</small></td>
+          <td>{{ p.utme_score }}</td>
+          <td><small>{{ p.state_of_origin }}</small></td>
+          <td>
+            <span class="fw-bold text-primary">{{ p.predicted_cgpa }}</span>
+          </td>
+          <td>
+            <span
+              class="badge {% if p.classification == 'First Class' %}bg-success {% elif p.classification == 'Second Class Upper' %}bg-primary {% elif p.classification == 'Second Class Lower' %}bg-warning text-dark {% elif p.classification == 'Third Class' %}bg-danger {% else %}bg-secondary{% endif %}"
+            >
+              {{ p.classification }}
+            </span>
+          </td>
+          <td><small>{{ p.predicted_by }}</small></td>
+          <td>
+            <small class="text-muted"
+              >{{ p.created_at.strftime('%d %b %Y') }}</small
+            >
+          </td>
+          <td>
+            <a
+              href="/export_pdf/{{ p.id }}"
+              class="btn btn-sm btn-outline-danger"
+            >
+              <i class="fas fa-file-pdf"></i>
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="text-center text-muted py-5">
+    <i class="fas fa-inbox fa-3x mb-2 opacity-25"></i>
+    <p>No predictions yet. <a href="/predict">Make your first prediction</a></p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
