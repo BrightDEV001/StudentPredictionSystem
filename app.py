@@ -13,10 +13,11 @@ app.secret_key = 'fuo_prediction_system_2025'
 
 # Database configuration
 config = {
-    'host': 'localhost',
-    'user': 'root',
-    'password': 'root',
-    'database': 'student_prediction_db'
+    'host': os.environ.get('MYSQLHOST', 'sql10.freesqldatabase.com'),
+    'user': os.environ.get('MYSQLUSER', 'sql10830446'),
+    'password': os.environ.get('MYSQLPASSWORD', 'ZcHpQfp3Jy'),
+    'database': os.environ.get('MYSQLDATABASE', 'sql10830446'),
+    'port': int(os.environ.get('MYSQLPORT', 3306))
 }
 
 # Load trained model and preprocessors
